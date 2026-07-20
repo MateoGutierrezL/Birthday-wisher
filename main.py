@@ -19,7 +19,10 @@ def send_email(emailaddrs, msg):
     email = os.getenv("EMAIL_USER")
     password = os.getenv("EMAIL_PASS")
 
-    with smtplib.SMTP("smtp.gmail.com") as connection:
+    if not email or not password:
+        raise ValueError("Error: EMAIL_USER o EMAIL_PASS no están configuradas.")
+
+    with smtplib.SMTP("smtp.gmail.com", 587) as connection:
         connection.starttls()
         connection.login(user= email, password=password)
         connection.sendmail(
