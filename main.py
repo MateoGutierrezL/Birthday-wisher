@@ -4,9 +4,6 @@ import random
 import smtplib
 import pandas
 import os
-from dotenv import load_dotenv
-
-load_dotenv()
 
 # 1. Update the birthdays.csv
 data = pandas.read_csv("birthdays.csv")
